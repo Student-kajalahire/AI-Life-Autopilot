@@ -1,0 +1,22 @@
+
+
+
+<h2>AI Life Autopilot</h2>
+
+<form method="post" action="">
+  {% csrf_token %}
+  <input type="text" name="goal" placeholder="Enter your goal" required><br><br>
+  <input type="email" name="email" placeholder="Your Gmail address" required><br><br>
+  <button type="submit">Activate AI Autopilot</button>
+</form>
+
+{% if tasks %}
+<h3>AI Life Autopilot Activated 🚀</h3>
+<p>Your tasks:</p>
+<ul>
+  {% for task in tasks %}
+    <li>{{ task }}</li>
+  {% endfor %}
+</ul>
+<p>Check your Google Calendar & Gmail.</p>
+{% endif %}
